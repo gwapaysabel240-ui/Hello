@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SEAiT Online Voting System - Secure Ballot Access</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+        /* Define your school colors using CSS variables */
+        :root {
+            --bs-primary: #001f5b; /* Dark Blue */
+            --bs-warning: #ffcc00;  /* Yellow (Accent) */
+        }
+        
+        /* Apply Dark Blue to Hero and Final CTA */
+        .hero-section, .final-cta {
+            background-color: var(--bs-primary);
+            color: white;
+        }
+
+        /* Customize the Step Card Icons */
+        .step-icon {
+            font-size: 2rem;
+            color: var(--bs-warning); /* Yellow Icon */
+            font-weight: bold;
+            display: block;
+            margin-bottom: .5rem;
+        }
+
+        /* Navbar Styling */
+        .navbar-custom {
+            background-color: var(--bs-primary);
+        }
+        .navbar-custom .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--bs-warning) !important;
+        }
+
+        /* Additional custom styling for visual hierarchy */
+        .step-card {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Footer Styling */
+        footer {
+            background-color: #111;
+        }
+        footer a {
+            color: var(--bs-warning) !important; /* Yellow links */
+        }
+
+        /* Developer photos styling */
+        .dev-photo {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 3px solid var(--bs-warning);
+        }
+        
+        /* Logo Styling for the Header */
+        .logo-frame {
+            border: 2px solid white; /* A simple frame */
+            padding: 5px;
+            background-color: white;
+        }
+
+        /* STEP IMAGE STYLING: Enforce Uniform Size and Clickable Hint */
+        .step-img {
+            height: 200px; /* Reduced height for 7 cards to fit better */
+            width: 100%; /* Make sure they fill the column width */
+            object-fit: cover; /* Ensure the image covers the area, cropping as necessary */
+            cursor: zoom-in; /* Indicate to the user that the image is clickable */
+        }
+
+        /* MODAL IMAGE STYLING: For optimal display when clicked */
+        .modal-img-fit {
+            max-height: 85vh; /* Max height in the viewport */
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="#home">SEAiT ELECTION</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#developer-info">Developers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq-section">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                       <a href="[LINK_TO_VOTING_PLATFORM]" class="btn btn-warning btn-sm ms-lg-3 fw-bold" role="button">Vote Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section py-5 text-center" id="home">
+        <div class="container">
+            <div class="mb-4">
+                <img src="logo.png" 
+                     alt="South East Asian Institute of Technology Logo" 
+                     class="img-fluid logo-frame rounded-circle" 
+                     style="max-height: 120px;">
+            </div>
+            
+            <h1 class="display-4 fw-bold">South East Asian Institute of Technology Elections</h1>
+            <p class="lead mb-4 text-white-50">Cast your secure ballot for the Student Counciland your Department anytime, anywhere, on any device.</p>
+            
+            <a href="[LINK_TO_VOTING_PLATFORM]" class="btn btn-warning btn-lg fw-bold px-5 py-3 shadow-lg">🗳️ Start Voting Now</a>
+            
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-6 col-md-8">
+                    <p class="mt-3 text-white-50 small">Secure and accessible on any device.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <hr class="m-0">
+
+    <section class="voting-guide py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-5 text-dark">How to Vote: Your 7-Step Guide to SEAiT Elections</h2>
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">1</span>
+                        <h3 class="h6 text-primary">Access & Log In</h3>
+                        <p class="small mb-2">Click 'Vote Now' then log in using your School ID Number and registered password.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/login.png" data-img-alt="Screenshot of login and sign up form">
+                            <img src="login.png" alt="Login screen" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">2</span>
+                        <h3 class="h6 text-primary">New User Registration</h3>
+                        <p class="small mb-2">If new, fill in your info, including course details and School ID, to create your account.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/signup.png" data-img-alt="Screenshot of registration form">
+                            <img src="signup.png" alt="Registration form" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">3</span>
+                        <h3 class="h6 text-primary">Navigate Dashboard</h3>
+                        <p class="small mb-2">After login, you will see the main hub with options for elections, results, and schedule.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/dash.png" data-img-alt="Screenshot of main dashboard">
+                            <img src="dash.png" alt="Dashboard with navigation options" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">4</span>
+                        <h3 class="h6 text-primary">Check Election Schedule</h3>
+                        <p class="small mb-2">Use View Election Schedule to confirm open voting times and track election periods.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/schedule.png" data-img-alt="Screenshot of election schedule page">
+                            <img src="schedule.png" alt="Election schedule page" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">5</span>
+                        <h3 class="h6 text-primary">Select & View Ballot</h3>
+                        <p class="small mb-2">Choose SSC Election or Department Election to review all candidate profiles.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/voting.png" data-img-alt="Screenshot of an election ballot page">
+                            <img src="voting.png" alt="Election ballot page" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">6</span>
+                        <h3 class="h6 text-primary">Cast Vote & Confirm</h3>
+                        <p class="small mb-2">Click your candidates, review your choices, and confirm the final ballot pop-up prompt.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/voteconfirmation.png" data-img-alt="Screenshot of vote confirmation pop-up">
+                            <img src="voteconfirmation.png" alt="Vote confirmation pop-up" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="step-card p-3 h-100 bg-light rounded-3 border border-2">
+                        <span class="step-icon">7</span>
+                        <h3 class="h6 text-primary">Track Results & History</h3>
+                        <p class="small mb-2">View the real-time tally via View Results and check your ballot history with View My Votes.</p>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#imageModal" data-img-src="imagefolder/images/result.png" data-img-alt="Screenshot of results or my votes page">
+                            <img src="result.png" alt="Results/My Votes page" class="img-fluid mt-1 rounded border border-secondary step-img">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            <p class="text-center mt-5 p-3 bg-warning bg-opacity-25 border border-warning rounded text-dark">
+                **Note:** The voting window is open from **[Start Date/Time]** to **[End Date/Time]**. Check the "View Election Schedule" on your dashboard for specific dates.
+            </p>
+        </div>
+    </section>
+
+    <hr class="m-0">
+
+    <section class="developers-info py-5 bg-light" id="developer-info">
+        <div class="container">
+            <h2 class="text-center mb-4 text-dark">Meet the Developers & Our Commitment to Security</h2>
+            <div class="row">
+                <div class="col-md-8 offset-md-2">
+                    <p class="text-center mb-4 lead">
+                        The Online Voting System was developed by a focused team of Information Technology students from the South East Asian Institute of Technology.
+                    </p>
+                    
+                    <div class="row mb-4 g-4 justify-content-center">
+                        <h4 class="text-primary text-center mb-4">Development Team Roles:</h4>
+                        
+                        <div class="col-6 col-lg-3 text-center mb-3">
+                            <img src="ysabel.jpg" alt="Ma. Ysabel Eribaren" class="rounded-circle mb-2 dev-photo">
+                            <p class="text-dark fw-bold mb-0">Ma. Ysabel P. Eribaren</p>
+                            <small class="text-success fw-bold">Hustler (Documentation Lead)</small>
+                        </div>
+                        
+                        <div class="col-6 col-lg-3 text-center mb-3">
+                            <img src="tata.jpg" alt="Jan Kevin Talatala" class="rounded-circle mb-2 dev-photo">
+                            <p class="text-dark fw-bold mb-0">Jan Kevin Talatala</p>
+                            <small class="text-info fw-bold">Hacker (Technical Development)</small>
+                        </div>
+                        
+                        <div class="col-12 col-lg-6 text-center">
+                            <div class="d-flex justify-content-center flex-wrap">
+                                <div class="me-3 mb-3">
+                                    <img src="10.jpg" alt="Romulo B. Tubongbanua" class="rounded-circle mb-2 dev-photo">
+                                    <p class="text-dark fw-bold mb-0">Romulo B. Tubongbanua</p>
+                                </div>
+                                <div class="mb-3">
+                                    <img src="pag.jpg" alt="Mark Anthony S. Paglingayen" class="rounded-circle mb-2 dev-photo">
+                                    <p class="text-dark fw-bold mb-0">Mark Anthony S. Paglingayen</p>
+                                </div>
+                            </div>
+                            <small class="text-warning fw-bold d-block mt-n2">Hipsters (Design & UX)</small>
+                        </div>
+                    </div>
+
+                    <h3 class="h5 text-primary border-bottom pb-2">Key Security Features:</h3>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item bg-light"><strong>Encrypted Data:</strong> All vote data is secured using industry-standard 256-bit encryption.</li>
+                        <li class="list-group-item bg-light"><strong>Voter Anonymity:</strong> Your vote is decoupled from your voter ID** before it is counted, ensuring total secrecy.</li>
+                        <li class="list-group-item bg-light"><strong>Single-Vote Policy:</strong> Each voter receives a unique, one-time credential, preventing fraud.</li>
+                    </ul>
+                    <p class="text-center mt-4">
+                        Contact for Technical Issues: <a href="mailto:it-support@school.edu" class="text-primary fw-bold">it-support@school.edu</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="m-0">
+
+    <section class="faq-section py-5 bg-white" id="faq-section">
+        <div class="container">
+            <h2 class="text-center mb-4 text-dark">Frequently Asked Questions</h2>
+            <div class="accordion" id="faqAccordion">
+                
+                <div class="accordion-item border border-2">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            I can't log in using my School ID. What should I do?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Ensure you are using your complete official SEAiT School ID Number and your registered password. If the issue persists, contact <strong>Election@gmail.com</strong> to verify your account details.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item border border-2">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Is my vote truly secret?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Absolutely. There is no way to link your specific ballot back to your identity once the vote is cast.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item border border-2">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Can I vote from my phone or tablet?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes! The system is fully mobile-responsive and works on any device with an internet connection.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <hr class="m-0">
+
+    <section class="final-cta py-5 text-center">
+        <div class="container">
+            <h3 class="text-white mb-4">Ready to Participate and Make Your Voice Heard?</h3>
+            <a href="[LINK_TO_VOTING_PLATFORM]" class="btn btn-warning btn-lg fw-bold px-5 py-3 shadow-lg">Click Here to Vote</a>
+        </div>
+    </section>
+
+    <footer class="py-3 text-center" style="background-color: #111;">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-2 mb-md-0 text-white-50">&copy; 2025 South East Asian Institute of Technology | Powered by IT Developers</p>
+            <div class="footer-links">
+                <a href="privacy.html" class="text-decoration-none text-warning me-3">Privacy Policy</a>
+                <a href="rules.html" class="text-decoration-none text-warning">Election Rules</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-white" id="imageModalLabel">Image Close-up</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-1">
+                    <img src="" id="modalImage" class="img-fluid rounded modal-img-fit" alt="Close-up of step image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to handle loading the correct image into the modal
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageModal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+
+            imageModal.addEventListener('show.bs.modal', function (event) {
+                // The button (anchor tag) that triggered the modal
+                const button = event.relatedTarget;
+                // Extract image source and alt text from the custom data attributes
+                const imgSrc = button.getAttribute('data-img-src');
+                const imgAlt = button.getAttribute('data-img-alt');
+
+                // Update the modal's image and title
+                modalImage.src = imgSrc;
+                modalImage.alt = imgAlt;
+                document.getElementById('imageModalLabel').textContent = imgAlt;
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+</body>
+</html>
